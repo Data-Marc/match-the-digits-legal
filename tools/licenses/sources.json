@@ -1,0 +1,14 @@
+{
+  "FontAwesome6-Free-LICENSE.txt": {
+    "source": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.6.0/LICENSE.txt",
+    "sha256": "9b914eae88817d63b576eab5aafde7068c7a1abae125d7cdfb034f1da43a9afc"
+  },
+  "Ionicons-LICENSE.txt": {
+    "source": "https://raw.githubusercontent.com/ionic-team/ionicons/main/LICENSE",
+    "sha256": "c89dabc60b2e4e1a04b33bd7010b5a56bb4725ffe8c00d793a5ae009fbbfebd8"
+  },
+  "PlusJakartaSans-OFL.txt": {
+    "source": "https://raw.githubusercontent.com/tokotype/PlusJakartaSans/master/OFL.txt",
+    "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99"
+  }
+}

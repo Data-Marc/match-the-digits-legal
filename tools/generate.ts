@@ -111,7 +111,7 @@ function docPage(l: Locale, doc: LegalDoc, badge: string, file: string, desc: st
     <header>
       <div class="badge">${badge}</div>
       <h1>${APP}</h1>
-      <p class="meta">${l.ui.lastUpdated}: ${esc(l.updated)}</p>${note(l, file)}
+      <p class="meta">${l.ui.lastUpdated}: ${esc(doc.updated ?? l.updated)}</p>${note(l, file)}
     </header>
 
     <div class="doc">
@@ -259,20 +259,20 @@ const appDir = process.argv[process.argv.indexOf("--app") + 1];
 if (process.argv.includes("--app") && appDir) {
   mkdirSync(appDir, { recursive: true });
   for (const l of LOCALES) {
-    const data = { lastUpdated: `${l.ui.lastUpdated}: ${l.updated}`, note: l.ui.translationNote, privacy: l.privacy.sections, terms: l.terms.sections };
+    const data = { lastUpdated: `${l.ui.lastUpdated}: ${l.updated}`, termsLastUpdated: `${l.ui.lastUpdated}: ${l.terms.updated ?? l.updated}`, note: l.ui.translationNote, privacy: l.privacy.sections, terms: l.terms.sections };
     writeFileSync(join(appDir, `${l.code}.json`), JSON.stringify(data, null, 1) + "\n");
   }
   // Keep the French reference copies beside content/ synchronized with the same source.
   const markdownDoc = (title: string, doc: LegalDoc) => [
     `# ${title} — ${APP}`,
-    `${fr.ui.lastUpdated} : ${fr.updated}`,
+    `${fr.ui.lastUpdated} : ${doc.updated ?? fr.updated}`,
     '<!-- Copie générée depuis match-the-digits-legal/tools/locales/fr.ts ; ne pas modifier séparément. -->',
     ...doc.sections.flatMap((section) => [
       `## ${section.title}`,
       ...(section.content ? [section.content] : []),
       ...(section.subsections ?? []).flatMap(sub => [`### ${sub.subtitle}`, sub.content]),
     ]),
-  ].join('\n\n') + '\n';
+  ].join('\n\n').replace(/[ \t]+$/gm, '') + '\n';
   writeFileSync(join(appDir, '..', 'politique-de-confidentialite.md'), markdownDoc(fr.ui.privacyPolicy, fr.privacy));
   writeFileSync(join(appDir, '..', 'conditions-utilisation.md'), markdownDoc(fr.ui.termsOfUse, fr.terms));
   console.log("copie app :", appDir);

@@ -1,4 +1,5 @@
 // Coordonnées publiques et références partagées par toutes les langues.
+import { readFileSync } from "node:fs";
 export interface LegalSection {
   id: string;
   title: string;
@@ -6,6 +7,7 @@ export interface LegalSection {
   subsections?: { subtitle: string; content: string }[];
 }
 export interface LegalDoc {
+  updated?: string; // date propre au document lorsqu'elle diffère de la date commune
   sections: LegalSection[];
 }
 export interface Locale {
@@ -40,6 +42,14 @@ export interface Locale {
 
 export const BASE = "https://data-marc.github.io/match-the-digits-legal";
 export const EMAIL = "hello@primisia.com";
+// Médiateur communiqué et confirmé par l'éditeur le 3 décembre 2026.
+export const CM2C = {
+  name: "CM2C",
+  address: "49 rue de Ponthieu\n75008 PARIS",
+  phone: "01 89 47 00 14",
+  website: "https://www.cm2c.net/declarer-un-litige.php",
+  email: "litiges@cm2c.net",
+} as const;
 export const ADDRESS = "17 rue Raspail, 92300 Levallois-Perret, France";
 export const PHONE = "+33 7 69 18 24 97";
 export const IDS = "SIREN 106684699, SIRET 10668469900015";
@@ -62,6 +72,9 @@ export const LICENSES = [
   "Poppins (The Poppins Project Authors): SIL Open Font License 1.1",
   "Noto Sans, Noto Sans Thai, Noto Sans JP / KR / SC (The Noto Project Authors): SIL Open Font License 1.1",
   "@expo/vector-icons: MIT License",
+  "Font Awesome 6 Free (Fonticons, Inc.): font files — SIL Open Font License 1.1; related code — MIT License. https://fontawesome.com/license/free",
+  "Ionicons (Ionic): MIT License. https://github.com/ionic-team/ionicons/blob/main/LICENSE",
+  "Plus Jakarta Sans (The Plus Jakarta Sans Project Authors): SIL Open Font License 1.1; source of the outlined Hint/Add numerals. https://github.com/tokotype/PlusJakartaSans/blob/master/OFL.txt",
   "Material Icons (Google): Apache License 2.0",
   "Material Design Icons (Pictogrammers): Pictogrammers Free License (Apache License 2.0)",
   "\"Game experience level increased\" (Mixkit): Mixkit Sound Effects Free License",
@@ -69,3 +82,21 @@ export const LICENSES = [
 ]
   .map((l) => `• ${l}`)
   .join("\n");
+
+// Original notices are included in the generated HTML and app JSON, not only in source comments.
+export const THIRD_PARTY_NOTICES = [
+  ["Font Awesome 6 Free", "FontAwesome6-Free-LICENSE.txt"],
+  ["Ionicons", "Ionicons-LICENSE.txt"],
+  ["Plus Jakarta Sans", "PlusJakartaSans-OFL.txt"],
+].map(([name, file]) => `${name}\n\n${readFileSync(new URL(`./licenses/${file}`, import.meta.url), "utf8").trim()}`).join("\n\n");
+
+export const TRANSFER_DOCUMENTS = [
+  "Contabo : https://docs.contabo.com/docs/dpa/dpa/",
+  "Cloudflare : https://www.cloudflare.com/cloudflare-customer-dpa/",
+  "RevenueCat : https://www.revenuecat.com/dpa",
+  "Google/Firebase : https://firebase.google.com/terms/data-processing-terms",
+  "Google : https://policies.google.com/privacy/frameworks",
+  "Backblaze : https://help.backblaze.com/hc/en-us/articles/360004146953-Data-Processing-Addendum",
+  "Apple : https://www.apple.com/legal/privacy/en-ww/",
+  "GitHub : https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+].join("\n");
