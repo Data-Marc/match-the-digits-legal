@@ -69,8 +69,9 @@ export const privacyUrl = (dir: string) => `${BASE}/${dir}privacy-policy.html`;
 
 /** Licences tierces : noms propres, identiques dans toutes les langues. */
 export const LICENSES = [
+  "decode-uri-component (Sam Verschueren): MIT License",
   "Poppins (The Poppins Project Authors): SIL Open Font License 1.1",
-  "Noto Sans, Noto Sans Thai, Noto Sans JP / KR / SC (The Noto Project Authors): SIL Open Font License 1.1",
+  "Noto Sans / Thai (The Noto Project Authors), Noto Sans JP / KR / SC (Adobe): SIL Open Font License 1.1",
   "@expo/vector-icons: MIT License",
   "Font Awesome 6 Free (Fonticons, Inc.): font files — SIL Open Font License 1.1; related code — MIT License. https://fontawesome.com/license/free",
   "Ionicons (Ionic): MIT License. https://github.com/ionic-team/ionicons/blob/main/LICENSE",
@@ -85,6 +86,10 @@ export const LICENSES = [
 
 // Original notices are included in the generated HTML and app JSON, not only in source comments.
 export const THIRD_PARTY_NOTICES = [
+  ["decode-uri-component", "decode-uri-component-MIT.txt"],
+  ["Noto Sans JP / KR / SC", "Noto-CJK-OFL.txt"],
+  ["Noto Sans", "Noto-Sans-OFL.txt"],
+  ["Noto Sans Thai", "Noto-Thai-OFL.txt"],
   ["Font Awesome 6 Free", "FontAwesome6-Free-LICENSE.txt"],
   ["Ionicons", "Ionicons-LICENSE.txt"],
   ["Plus Jakarta Sans", "PlusJakartaSans-OFL.txt"],
